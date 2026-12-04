@@ -1,0 +1,21 @@
+[Unit]
+Description=Telegram AI Assistant (Gemini + Obsidian + Google Workspace)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<linux-user>
+Group=<linux-user>
+WorkingDirectory=/home/<linux-user>/telegram-ai-assistant
+ExecStart=/home/<linux-user>/telegram-ai-assistant/.venv/bin/python /home/<linux-user>/telegram-ai-assistant/main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+MemoryHigh=220M
+MemoryMax=300M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
