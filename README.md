@@ -2,7 +2,7 @@
 
 A 24/7, single-user modular **Telegram AI Personal Assistant** engineered to run reliably on low-memory Linux VPS instances (`~800 MiB` RAM, `systemd`), powered by **`google-genai`** (Gemini Interactions API + native Function Calling), **Obsidian via GitHub REST API**, **Google Workspace**, and **SQLite (WAL)**.
 
-Instead of rigid slash commands for every task, you chat naturally in **English or Romanian** using **text, voice notes, photos, or PDFs**, while the agent routes actions across 21 modular tools with strict safety gates, interactive confirmation buttons, prefix caching, and automatic model failover.
+Instead of rigid slash commands for every task, you chat naturally in **English or Romanian** using **text, voice notes, photos, or PDFs**, while the agent routes actions across 30 modular tools with strict safety gates, interactive confirmation buttons, prefix caching, and automatic model failover.
 
 ---
 
@@ -14,7 +14,7 @@ flowchart TD
     Gate --> Main["main.py (PTB Async App + JobQueue)"]
     Main --> Media["core/media.py (Turn-Scoped Media Buffer)"]
     Main --> Agent["core/agent.py (Gemini Interactions Tool Loop + Fallback)"]
-    Agent <--> Registry["core/registry.py (21 Tools + Risk Tiers 0/1/2)"]
+    Agent <--> Registry["core/registry.py (30 Tools + Risk Tiers 0/1/2)"]
     Agent <--> DB[("core/db.py — SQLite WAL")]
     Registry --> Confirm["core/confirmations.py (InlineKeyboard Tier 2 Gate)"]
     Confirm --> DB
